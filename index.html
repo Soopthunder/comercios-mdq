@@ -135,6 +135,28 @@ const comercios = [
 ["Gran Almacén","Felipe de Arana 4999","542233020511"]
 ].map((c,i) => ({nombre:c[0], dir:c[1], tel:c[2], id:"c"+i}));
 
+function getBusinessDisplayName(name) {
+  const cleanName = (name || "").replace(/\s*\([^)]*\)\s*/g, "").trim();
+  return cleanName || "tu comercio";
+}
+
+function createWhatsAppLink(phone, businessName) {
+  const normalizedPhone = (phone || "").replace(/\D/g, "");
+  const displayName = getBusinessDisplayName(businessName);
+
+  const message = `Hola, ¿cómo estás? Vi *${displayName}* y quería contarte algo que puede ayudarles a vender más sin complicar el día a día.
+
+Con *ERREQ LOCAL* pueden tener una app/simple espacio digital donde sus clientes ven los productos, hacen el pedido desde su casa y después pasan a retirarlo. Menos mensajes desordenados, más pedidos claros y una experiencia más cómoda para el cliente.
+
+También puede funcionar como catálogo online: una forma simple de mostrar lo que venden, tener más presencia en redes sociales y aparecer mejor en internet, sin necesidad de armar una tienda compleja desde cero.
+
+La idea es simple: que más personas encuentren a ${displayName}, vean lo que ofrecen y les resulte más fácil comprarles.
+
+¿Te interesa que te cuente cómo funcionaría para su negocio?`;
+
+  return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
+}
+
 const STORAGE_KEY = "mdq_consultados";
 function getConsultados(){
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
@@ -166,7 +188,7 @@ function render(filtro){
       <div class="info">
         <div class="nombre">${c.nombre}</div>
         <div class="dir">${c.dir}</div>
-        <a class="wsp" href="https://wa.me/${c.tel}" target="_blank">Enviar WhatsApp</a>
+        <a class="wsp" href="${createWhatsAppLink(c.tel, c.nombre)}" target="_blank" rel="noopener">Enviar WhatsApp</a>
       </div>
     </li>
   `).join("");

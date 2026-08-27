@@ -175,7 +175,66 @@ const kioscos = [
 ["Polirrubro Lo de Agu","Av. Libertad 5321","5492235047566"],
 ["Blancanieves","Av. Libertad 4299","542234722591"],
 ["Kiosco","Av. Libertad 7370","542235874512"],
-["Kiosko San Juan","San Juan 1326","542234755156"]
+["Kiosko San Juan","San Juan 1326","542234755156"],
+["El Obrero","Hernandarias 6780","542235806088"],
+["Invictus Kiosco","Martín M. de Güemes 4732","542235554111"],
+["Kiosco Beethoven","Rodríguez Peña 5274","542234725362"],
+["Kiosco (Don Bosco)","Jujuy 1814","542235515197"],
+["Despensa - Kiosco EXXO","Av. Colón 4499","542236000034"],
+["Polirrubro El Niño 2","Av. Juan Héctor Jara 1319","542234750233"],
+["Kiosco El Rey","Av. Juan José Paso 3125","542235417778"],
+["Kisseros Almacén de Barrio","Gral. Savio 962","542235990589"],
+["La Rufina Almacén Kiosco","Juana Manso 1080","542234224740"],
+["Mayra Kiosco Chauvín","Córdoba 4496","5492235067098"],
+["Señor Kiosquero (Parque Luro)","Ortega y Gasset 939","542235983028"],
+["Pago Fácil y Western Union Peña","Rodríguez Peña 4734","5492236908971"],
+["Copytel Drugstore","Colectora 9818, Batán","542235957195"],
+["Hora de Aventura","Colectora y calle 42, Batán","542235050274"],
+["Kiosco CRIS","Alvarado 6590","542236949628"],
+["Cafe de la Entrada (Locutorio y Kiosco)","Av. Juan B. Justo 6801","542234770262"],
+["Polirubro MG","Av. Juan B. Justo 5034","542235131044"],
+["Kiosco Tu Vieja","Elcano 10613","542235645060"],
+["Kiosco Almacén Ripsa","Juncal 3990","542234552693"],
+["Multirrubros La Mega","Teodoro Bronzini 997","542234736600"],
+["Quiosco (Villa Primera)","Teodoro Bronzini","542234706792"],
+["Kiosco Lo de Ali","San Lorenzo 6078","542235211244"],
+["Maxikiosco Wild Files","Alberti 1858","542235788048"],
+["El Peque Kiosco","Alberti 2757","542236040405"],
+["Kiosco Gama","Av. Mario Bravo 2165","542235063179"],
+["Kiosco Friends","Av. Mario Bravo 3009","541139188433"],
+["Polirubro-Kiosco","Benito Lynch 4581","542236345407"],
+["Santina","Av. Mario Bravo 744","542235757697"],
+["El Gauchito (Mario Bravo)","Av. Mario Bravo 3800","542235256741"],
+["Kiosco Cabo Corrientes","Falucho 87","542234512696"],
+["Polirrubro Manolo","Bartolomé Mitre 2499","542234940593"],
+["Mafalda Kiosco (Almte. Brown)","Almte. Brown 1885","542236346348"],
+["Kiosko Lo de Majo","Corrientes 2359","542235657766"],
+["Drugstore Ekos","Patagones 201","542233448895"],
+["Donald","Patagones 798","542234793018"],
+["Kiosco Los Alex's","Magallanes 4186","542236152147"],
+["Kiosco (Tucumán)","Tucumán 2871","542234941281"],
+["Minimercado Las Vituallas-Ripsa","Av. Mario Bravo 2081","542236061140"],
+["Kiosko Kiero Sonarte","Sarmiento 2481","542236325683"],
+["Kiosco Colón y España","Av. Colón","542235484460"],
+["Polirrubro (Moreno)","Moreno 3689","541158455029"],
+["Mega Kiosco","Salta 1502","542234953838"],
+["Kiosco WOOW","Salta 1867","542236343733"],
+["Kiosko Independencia","Av. Independencia 2566","542234920791"],
+["Kiosco DA Cliper","Av. Independencia 1494","5492236510093"],
+["Okey Kiosco","25 de Mayo 3511","542236023171"],
+["Polirrubro Carol","Dorrego 1870","542234912906"],
+["Kiosco El Point 24.7 Drugstore (Güemes)","Martín M. de Güemes 3159","542235271090"],
+["El Point 24.7 Drugstore (Alberti)","Alberti 1312","542235968358"],
+["Mini Market La Comarca","Av. Patricio Peralta Ramos 2465","542234555991"],
+["Minimarket.mdp","Olavarría 2938","542233065022"],
+["Kiosko de mi Amigo","Catamarca 1821","5492234545882"],
+["Balcarce","San Juan 1521","542234727338"],
+["Papiro","Av. Colón 3021","542234921620"],
+["Kiosco (Primera Junta)","Primera Junta 2236","542236861752"],
+["Kiosco (Catamarca 3662)","Catamarca 3662","5492233016455"],
+["Kiosco-Fotocopias (Coronel Dorrego)","Falucho 8022","542235762589"],
+["MAR&JOA","Joaquina Acevedo 4579","542233022940"],
+["Polirrubro Talcahuano","Talcahuano 1842","5492235354260"]
 ].map((c,i) => ({nombre:c[0], dir:c[1], tel:c[2], id:"k"+i, categoria:"kiosco"}));
 
 const comercios = verdulerias.concat(kioscos);
@@ -192,7 +251,7 @@ function buildMessage(categoria, displayName) {
 Con *ERREQ LOCAL* podés tener un catálogo digital simple donde tus clientes ven lo que tenés (golosinas, bebidas, cigarrillos, lo que vendas) y hacen el pedido por WhatsApp o para retirar en el local. Menos preguntas repetidas de "¿tenés tal cosa?" y más pedidos directos.
 
 También te ayuda a tener más presencia online, para que la gente del barrio te encuentre más fácil y sepa qué vendés y tus horarios, sin depender solo del boca en boca.
-x
+
 La idea es simple: que más clientes encuentren a ${displayName} y les resulte más cómodo comprarte.
 
 ¿Te interesa que te cuente cómo funcionaría para tu kiosco?`;

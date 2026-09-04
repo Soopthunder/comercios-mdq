@@ -244,34 +244,78 @@ function getBusinessDisplayName(name) {
   return cleanName || "tu comercio";
 }
 
-function buildMessage(categoria, displayName) {
-  if (categoria === "kiosco") {
-    return `Hola, ¿cómo estás? Vi *${displayName}* y quería contarte algo que puede ayudarte a vender más sin perder tiempo.
+const MENSAJES = {
+  kiosco: [
+    (n) => `Hola, ¿cómo estás? Vi *${n}* y quería contarte algo que puede ayudarte a vender más sin perder tiempo.
 
 Con *ERREQ LOCAL* podés tener un catálogo digital simple donde tus clientes ven lo que tenés (golosinas, bebidas, cigarrillos, lo que vendas) y hacen el pedido por WhatsApp o para retirar en el local. Menos preguntas repetidas de "¿tenés tal cosa?" y más pedidos directos.
 
 También te ayuda a tener más presencia online, para que la gente del barrio te encuentre más fácil y sepa qué vendés y tus horarios, sin depender solo del boca en boca.
 
-La idea es simple: que más clientes encuentren a ${displayName} y les resulte más cómodo comprarte.
+La idea es simple: que más clientes encuentren a ${n} y les resulte más cómodo comprarte.
 
-¿Te interesa que te cuente cómo funcionaría para tu kiosco?`;
-  }
+¿Te interesa que te cuente cómo funcionaría para tu kiosco?`,
+    (n) => `Hola, ¿qué tal? Estuve viendo *${n}* y se me ocurrió algo que te puede servir para vender más rápido.
 
-  return `Hola, ¿cómo estás? Vi *${displayName}* y quería contarte algo que puede ayudarles a vender más sin complicar el día a día.
+Con *ERREQ LOCAL* armás un mini catálogo online donde la gente ve lo que tenés y hace el pedido directo, sin tantas idas y vueltas de "¿tenés esto?" por chat.
+
+También suma para que te encuentren más fácil en el barrio: mostrás horarios, productos y quedás mejor posicionado en internet, sin líos técnicos.
+
+La idea: que más clientes lleguen a ${n} y comprarte sea más simple.
+
+¿Te cuento cómo funcionaría en tu caso?`,
+    (n) => `¡Hola! Pasé viendo *${n}* y quería comentarte algo que puede ayudarte a mover más el mostrador.
+
+Con *ERREQ LOCAL* tenés un espacio digital simple para mostrar productos y precios, y que la gente encargue por WhatsApp antes de pasar a buscarlo. Menos consultas repetidas, más ventas concretadas.
+
+También te da más visibilidad online: la gente del barrio te ubica mejor y ve qué vendés y cuándo estás abierto.
+
+En resumen: más gente se entera de ${n} y le resulta más fácil comprarte.
+
+¿Querés que te cuente cómo sería para tu kiosco?`,
+  ],
+  verduleria: [
+    (n) => `Hola, ¿cómo estás? Vi *${n}* y quería contarte algo que puede ayudarles a vender más sin complicar el día a día.
 
 Con *ERREQ LOCAL* pueden tener una app/simple espacio digital donde sus clientes ven los productos, hacen el pedido desde su casa y después pasan a retirarlo. Menos mensajes desordenados, más pedidos claros y una experiencia más cómoda para el cliente.
 
 También puede funcionar como catálogo online: una forma simple de mostrar lo que venden, tener más presencia en redes sociales y aparecer mejor en internet, sin necesidad de armar una tienda compleja desde cero.
 
-La idea es simple: que más personas encuentren a ${displayName}, vean lo que ofrecen y les resulte más fácil comprarles.
+La idea es simple: que más personas encuentren a ${n}, vean lo que ofrecen y les resulte más fácil comprarles.
 
-¿Te interesa que te cuente cómo funcionaría para su negocio?`;
+¿Te interesa que te cuente cómo funcionaría para su negocio?`,
+    (n) => `Hola, ¿qué tal? Estuve viendo *${n}* y se me ocurrió algo que puede servirles para ordenar mejor los pedidos.
+
+Con *ERREQ LOCAL* arman un espacio digital propio donde la gente ve lo que tienen disponible, elige y encarga el pedido para retirarlo después, sin tantos mensajes cruzados por WhatsApp.
+
+Además funciona como una vidriera online: suma presencia en redes, mejora cómo aparecen en internet y no hace falta montar una tienda complicada.
+
+La idea de fondo: que más vecinos conozcan a ${n} y les resulte más simple comprarles.
+
+¿Querés que te cuente cómo se aplicaría en su caso?`,
+    (n) => `¡Hola! Pasé viendo *${n}* y quería comentarte algo que podría ayudarlos a ordenar mejor las ventas.
+
+Con *ERREQ LOCAL* pueden armar un catálogo digital donde los clientes eligen sus productos, hacen el pedido online y después lo retiran, todo más prolijo que ir coordinando por chat.
+
+Sirve también para tener más visibilidad: aparecer mejor en redes e internet, sin complicarse con una tienda online completa.
+
+En resumen: que más gente encuentre a ${n} y comprarles sea más fácil.
+
+¿Te cuento cómo sería para ustedes?`,
+  ],
+};
+
+function buildMessage(categoria, displayName, variante) {
+  const variantes = MENSAJES[categoria] || MENSAJES.verduleria;
+  return variantes[variante % variantes.length](displayName);
 }
 
-function createWhatsAppLink(phone, businessName, categoria) {
+function createWhatsAppLink(phone, businessName, categoria, id) {
   const normalizedPhone = (phone || "").replace(/\D/g, "");
   const displayName = getBusinessDisplayName(businessName);
-  const message = buildMessage(categoria, displayName);
+  const idx = parseInt((id || "0").slice(1), 10) || 0;
+  const variante = Math.floor(idx / 2) % 3; // cambia el mensaje cada 2 contactos
+  const message = buildMessage(categoria, displayName, variante);
   return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
 }
 
@@ -308,7 +352,7 @@ function render(filtro){
       <div class="info">
         <div class="nombre">${c.nombre}</div>
         <div class="dir">${c.dir}</div>
-        <a class="wsp" href="${createWhatsAppLink(c.tel, c.nombre, c.categoria)}" target="_blank" rel="noopener">Enviar WhatsApp</a>
+        <a class="wsp" href="${createWhatsAppLink(c.tel, c.nombre, c.categoria, c.id)}" target="_blank" rel="noopener">Enviar WhatsApp</a>
       </div>
     </li>
   `).join("");
